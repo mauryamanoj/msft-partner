@@ -1,0 +1,43 @@
+{
+  "variantName": "cards-title-bar",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "variantDescription": "Bordered text-only cards with solid blue title bar, body text, bottom link, hover lift",
+    "stylingNotes": [
+      "Four bordered cards in a row (2x2 tablet, 1 col mobile); each has a solid blue title bar with white centered H5, body text, blue text link at bottom; hover lift, whole card clickable."
+    ],
+    "backgrounds": [
+      "#ffffff"
+    ],
+    "purpose": "Bordered text-only cards with a title bar heading, body text and a bottom link; whole card is clickable"
+  },
+  "contentPattern": "Repeating look-alike items that wrap",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Bordered text-only cards with a title bar heading, body text and a bottom link; whole card is clickable.",
+  "reuseGuidance": "One row per card with a single cell: heading (becomes the title bar), paragraphs, and a final paragraph containing only the link.",
+  "sourceUrl": "https://partner.microsoft.com/en-us/",
+  "blockContent": {
+    "structure": {
+      "source": "get_all_blocks_catalog /block-collection/cards",
+      "rows": [
+        {
+          "row": "n (one per card)",
+          "cells": [
+            "Image or icon",
+            "Heading, description, CTA link"
+          ]
+        }
+      ],
+      "notes": "Title-bar cards (rc11) have no image: use the single text cell (Cards no-images model)."
+    },
+    "occurrences": [
+      {
+        "section": "rc11",
+        "selector": "#main-content > div.ultra:nth-of-type(7)",
+        "description": "4 cards: Microsoft for Startups, Frontier Accelerate for Marketplace, Partner benefits packages, Solutions Partner designations"
+      }
+    ]
+  }
+}

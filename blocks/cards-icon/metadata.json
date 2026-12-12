@@ -1,0 +1,43 @@
+{
+  "variantName": "cards-icon",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "variantDescription": "Centered small line-icon cards with linked title, text, optional link",
+    "stylingNotes": [
+      "Three centered columns: 64px line icon, underlined H4 title (linked), short text, optional blue text link. No borders."
+    ],
+    "backgrounds": [
+      "#ffffff"
+    ],
+    "purpose": "Centered step or feature cards with a small line icon, linked title, text and optional link"
+  },
+  "contentPattern": "Repeating look-alike icon items that wrap on mobile",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Centered step or feature cards with a small line icon, linked title, text and optional link.",
+  "reuseGuidance": "One row per card: icon cell (picture or :icon:) | body cell (heading, text, optional link). For large images use cards-promo.",
+  "sourceUrl": "https://partner.microsoft.com/en-us/",
+  "blockContent": {
+    "structure": {
+      "source": "get_all_blocks_catalog /block-collection/cards",
+      "rows": [
+        {
+          "row": "n (one per card)",
+          "cells": [
+            "Image or icon",
+            "Heading, description, CTA link"
+          ]
+        }
+      ],
+      "notes": "Title-bar cards (rc11) have no image: use the single text cell (Cards no-images model)."
+    },
+    "occurrences": [
+      {
+        "section": "rc13",
+        "selector": "#main-content > div.ultra.flex-container.ultra-bg-trans-txt-black.no-col.clearfix:nth-of-type(9)",
+        "description": "3 steps: Create an account, Confirm your company's details, Validate your credentials"
+      }
+    ]
+  }
+}

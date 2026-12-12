@@ -1,0 +1,141 @@
+/*
+ * hero-split (source: .flex-hero-v2.has-image.image-right)
+ * Mobile: image (16px radius) above text; desktop (>= 899px): text left, image right (64px radius).
+ * The source hero sits 16px / 24px / 40px from the viewport edge, so the block offsets
+ * the section gutter to match.
+ */
+.hero-split {
+  display: flex;
+  flex-direction: column;
+  margin-inline: calc(16px - var(--section-gutter));
+  color: var(--heading-color);
+}
+
+/* source .reading-panel padding plus the 8px bottom margin of .ultra-cta-panel */
+.hero-split .hero-split-content {
+  box-sizing: border-box;
+  padding: 32px 16px calc(32px + 8px);
+}
+
+.hero-split .hero-split-content h1 {
+  margin-bottom: 24px;
+}
+
+.hero-split .hero-split-content p {
+  margin-bottom: 16px;
+  font-size: 16px;
+  line-height: 22.88px;
+}
+
+.hero-split .hero-split-content p.hero-split-lead {
+  font-size: var(--body-font-size-m);
+  line-height: 32px;
+}
+
+/* CTAs: source .primary-cta / .secondary-cta wrappers (stacked on mobile, inline from 540px) */
+.hero-split .hero-split-content p.button-wrapper {
+  display: block;
+  margin: 0;
+  line-height: 28px;
+}
+
+.hero-split .hero-split-media {
+  box-sizing: border-box;
+  order: -1;
+  text-align: center;
+}
+
+.hero-split .hero-split-media picture {
+  display: block;
+}
+
+.hero-split .hero-split-media img {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  padding: 10px;
+  border-radius: 16px;
+  vertical-align: middle;
+}
+
+/* source mobile image renders at its 480px natural width at most */
+.hero-split .hero-split-mobile img {
+  max-width: 480px;
+}
+
+.hero-split .hero-split-media picture.hero-split-desktop {
+  display: none;
+}
+
+.hero-split .hero-split-media picture.hero-split-mobile {
+  display: block;
+}
+
+/* source (max-width: 540px): full-width CTAs with left-aligned labels */
+@media (width <= 540px) {
+  main .hero-split a.button.primary:any-link,
+  main .hero-split a.button.secondary:any-link {
+    width: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  main .hero-split a.button.secondary:any-link {
+    margin-top: 12px;
+  }
+}
+
+@media (width >= 540px) {
+  .hero-split {
+    margin-inline: calc(24px - var(--section-gutter));
+  }
+
+  .hero-split .hero-split-content {
+    padding-inline: 24px;
+  }
+
+  .hero-split .hero-split-content p.button-wrapper {
+    display: inline-block;
+  }
+
+  .hero-split .hero-split-content p.button-wrapper:has(a.primary) {
+    margin-right: 16px;
+  }
+}
+
+@media (width >= 899px) {
+  .hero-split {
+    flex-direction: row;
+    align-items: center;
+    margin-inline: calc(80px - var(--section-gutter)) calc(40px - var(--section-gutter));
+  }
+
+  .hero-split .hero-split-content {
+    flex: 0 1 50%;
+    padding: 40px 56px calc(40px + 8px) 0;
+  }
+
+  .hero-split .hero-split-content h1 {
+    margin-top: 48px;
+  }
+
+  .hero-split .hero-split-media {
+    flex: 0 1 50%;
+    order: 0;
+    text-align: right;
+  }
+
+  .hero-split .hero-split-media img {
+    max-width: 744px;
+    border-radius: 64px;
+  }
+
+  .hero-split .hero-split-media picture.hero-split-desktop {
+    display: block;
+  }
+
+  .hero-split .hero-split-media picture.hero-split-mobile {
+    display: none;
+  }
+}

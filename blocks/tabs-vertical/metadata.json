@@ -1,0 +1,45 @@
+{
+  "variantName": "tabs-vertical",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "variantDescription": "Vertical tab list on the left, dark panel with heading, text, bullet list and button on the right",
+    "stylingNotes": [
+      "Left column (white): H2 'Your growth starts here', intro, vertical tab list with blue left border on active tab. Right column: dark blue (#243a5e) panel with white H2, paragraph, bullet list and white outline button. Visual tree paints #243a5e on the panel area (paintSelector flex-content-switcher-content). Source duplicates the nav for mobile; author once."
+    ],
+    "backgrounds": [
+      "#243a5e"
+    ],
+    "purpose": "Interactive vertical tab list with a content panel beside it (stacked on mobile)"
+  },
+  "contentPattern": "Interactive tabbed component",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Interactive vertical tab list with a content panel beside it (stacked on mobile).",
+  "reuseGuidance": "One row per tab: label cell | content cell (heading, text, list, CTA). Section intro heading/text is authored as default content before the block in the same section.",
+  "sourceUrl": "https://partner.microsoft.com/en-us/",
+  "blockContent": {
+    "structure": {
+      "source": "get_block_details /block-collection/tabs",
+      "rows": [
+        {
+          "row": "n (one per tab)",
+          "cells": [
+            "Tab label",
+            "Tab content: H2, paragraph, list, CTA"
+          ]
+        }
+      ]
+    },
+    "occurrences": [
+      {
+        "section": "rc16",
+        "selector": "#main-content > div.ultra.flex-container.ultra-bg-trans-txt-black.no-col.clearfix:nth-of-type(12)",
+        "description": "4 tabs: Marketing benefits, Support and advisory benefits, Skilling benefits, Partner incentives - each panel with H2, text, list, CTA"
+      }
+    ]
+  },
+  "sectionMetadata": {
+    "style": "dark-blue, split"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "da",
+  "sites": {
+    "msft-partner": {
+      "previewOrg": "mauryamanoj",
+      "previewSite": "msft-partner",
+      "contentHostUrl": "https://content.da.live/mauryamanoj/msft-partner/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json",
+      "botProtected": true
+    }
+  }
+}

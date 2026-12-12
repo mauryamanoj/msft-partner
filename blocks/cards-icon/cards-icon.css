@@ -1,0 +1,143 @@
+/*
+ * cards-icon: source .flex-cards-tweak > .feed-unit-container (image-top feed units).
+ * Breakpoints from the source: 540px (linked-unit top margins), 680px (title/text sizes),
+ * 900px (three columns).
+ */
+.cards-icon ul:has(> .cards-icon-card) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.cards-icon .cards-icon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #000;
+  text-align: center;
+}
+
+/* icon: source .image-panel (64px image, 8px below it until 900px) */
+.cards-icon .cards-icon-card-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.cards-icon .cards-icon-card-icon p {
+  margin: 0;
+}
+
+.cards-icon .cards-icon-card-icon img,
+.cards-icon .cards-icon-card-icon .icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.cards-icon .cards-icon-card-body {
+  width: 100%;
+}
+
+/* title: source h4.h4-tag */
+.cards-icon .cards-icon-card-body h4 {
+  margin: 0 0 8px;
+  color: #000;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.cards-icon .cards-icon-card-body h4 a:any-link {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* text: source .bc1 */
+.cards-icon .cards-icon-card-body p {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* trailing text link: source ul.ultra-list > li > a (no gap below it) */
+.cards-icon .cards-icon-card-body p:has(> a:only-child) {
+  margin-bottom: 0;
+}
+
+.cards-icon .cards-icon-card-body p a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+.cards-icon .cards-icon-card-body p a:any-link:hover {
+  text-decoration: underline;
+}
+
+.cards-icon .cards-icon-card-body :is(h4, p) a:any-link:focus-visible {
+  outline: 3px dotted currentcolor;
+  outline-offset: 1px;
+  text-decoration: underline;
+}
+
+/* up to 540px the source wraps linked units in anchors with a 12px top margin */
+@media (width <= 540px) {
+  .cards-icon .cards-icon-card:has(h4 a) {
+    margin-top: 12px;
+  }
+
+  .cards-icon .cards-icon-card:has(h4 a) .cards-icon-card-icon,
+  .cards-icon .cards-icon-card-body h4:has(a) {
+    margin-bottom: 12px;
+  }
+}
+
+@media (width > 540px) {
+  .cards-icon .cards-icon-card {
+    padding: 0 26px;
+  }
+}
+
+@media (width >= 680px) {
+  .cards-icon .cards-icon-card {
+    padding: 0 30px;
+  }
+
+  .cards-icon .cards-icon-card-body h4 {
+    font-size: 24px;
+    line-height: 1.34;
+  }
+
+  .cards-icon .cards-icon-card-body p {
+    margin-bottom: 16px;
+  }
+
+  .cards-icon .cards-icon-card-body p:has(> a:only-child) {
+    margin-bottom: 0;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-icon ul:has(> .cards-icon-card) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 88px;
+  }
+
+  .cards-icon .cards-icon-card {
+    padding: 0;
+  }
+
+  .cards-icon .cards-icon-card-icon {
+    margin-bottom: 16px;
+  }
+
+  .cards-icon .cards-icon-card-icon img,
+  .cards-icon .cards-icon-card-icon .icon {
+    border-radius: 64px;
+  }
+}

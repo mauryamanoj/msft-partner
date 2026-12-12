@@ -1,0 +1,58 @@
+{
+  "variantName": "columns-alert",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "variantDescription": "Dismissible info alert: message (icon, title, text) left, CTA right, close control; grey box (large or with left accent bar)",
+    "stylingNotes": [
+      "Large dismissible info alert: grey (#ebebeb) box, info icon, H5 title + paragraph on left, primary blue button right, close (x) control.",
+      "Inline dismissible alert: grey box with dark left accent bar, info icon, H4 title + text left, underlined text link right, close (x).",
+      "Same inline alert pattern as rc5."
+    ],
+    "backgrounds": [
+      "#ebebeb"
+    ],
+    "purpose": "Dismissible info/notification banner at the top of a page or section: icon, title and short text on the left, one CTA (button or text link) on the right. Close control is added by the block"
+  },
+  "contentPattern": "Side-by-side layout (message | CTA) in a dismissible alert component | Fixed side-by-side layout (message | CTA) in a dismissible alert | Fixed side-by-side layout (message | CTA) in a dismissible alert",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Dismissible info/notification banner at the top of a page or section: icon, title and short text on the left, one CTA (button or text link) on the right. Close control is added by the block.",
+  "reuseGuidance": "Use for announcement or notification strips with a single CTA. Author one row with two cells: message (optional icon, heading, paragraph) | CTA link. Not for multi-column content layouts (use columns).",
+  "sourceUrl": "https://partner.microsoft.com/en-us/",
+  "blockContent": {
+    "structure": {
+      "source": "get_all_blocks_catalog /block-collection/columns",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            "Message: icon (optional), heading, paragraph",
+            "CTA link/button"
+          ]
+        }
+      ],
+      "notes": "One row, two cells; dismiss control added by block JS."
+    },
+    "occurrences": [
+      {
+        "section": "rc4",
+        "selector": "#mainform > div:nth-of-type(1) > div.flex-notification-body.ultra",
+        "description": "Alert: title 'Put Microsoft Ignite insights to work', description, 'Start now' button"
+      },
+      {
+        "section": "rc5",
+        "selector": "#main-content > div.flex-notification-body:nth-of-type(1)",
+        "description": "Alert: 'New partner benefits announced at Microsoft Ignite' + text, 'Pick your package' link"
+      },
+      {
+        "section": "rc6",
+        "selector": "#main-content > div.flex-notification-body:nth-of-type(2)",
+        "description": "Alert: 'Build solutions. Capture massive value.' + text, 'Start building' link"
+      }
+    ]
+  },
+  "sectionMetadata": {
+    "style": "light-grey"
+  }
+}

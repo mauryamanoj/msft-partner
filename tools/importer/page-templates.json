@@ -1,0 +1,228 @@
+{
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://partner.microsoft.com/en-us/"
+      ],
+      "representativeUrl": "https://partner.microsoft.com/en-us/",
+      "description": "Microsoft AI Cloud Partner Program homepage: alerts, split hero, promo cards, partnership cards, enrollment steps, vertical benefits tabs, CTA bands",
+      "blocks": [
+        {
+          "name": "columns-alert",
+          "instances": [
+            ".flex-notification-body .flex-alert"
+          ]
+        },
+        {
+          "name": "hero-split",
+          "instances": [
+            ".flex-hero-v2.has-image"
+          ]
+        },
+        {
+          "name": "cards-promo",
+          "instances": [
+            "div.flex-container.no-theme > .flex-cards-tweak"
+          ]
+        },
+        {
+          "name": "cards-title-bar",
+          "instances": [
+            ".flex-card-container.flex-card-feature"
+          ]
+        },
+        {
+          "name": "cards-icon",
+          "instances": [
+            "div.flex-container.ultra-bg-trans-txt-black > .flex-cards-tweak:has(> .feed-unit-container)"
+          ]
+        },
+        {
+          "name": "tabs-vertical",
+          "instances": [
+            ".flex-content-switcher-container"
+          ]
+        }
+      ],
+      "urlPattern": "/*",
+      "sections": [
+        {
+          "id": "rc4",
+          "name": "Ignite promo alert",
+          "selector": [
+            "#mainform > div > .flex-notification-body.ultra",
+            "#mainform > div:nth-of-type(1) > div.flex-notification-body.ultra"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "columns-alert"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc5",
+          "name": "Benefits notification",
+          "selector": [
+            "#main-content > div.flex-notification-body:nth-of-type(1)"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "columns-alert"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc6",
+          "name": "Build solutions notification",
+          "selector": [
+            "#main-content > div.flex-notification-body:nth-of-type(2)"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "columns-alert"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc7",
+          "name": "Hero",
+          "selector": [
+            "#main-content > div.ultra:has(> .flex-hero-v2.has-image)",
+            "#main-content > div.ultra:nth-of-type(3)"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-split"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc8",
+          "name": "Feature promo cards",
+          "selector": [
+            "#main-content > div.flex-container.no-theme",
+            "#main-content > div.ultra.flex-container.no-theme.no-col"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-promo"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc9",
+          "name": "AI market stat band",
+          "selector": [
+            "#main-content > div.ultra:has(> .flex-hero.bg-neutral-gray)",
+            "#main-content > div.ultra:nth-of-type(5)"
+          ],
+          "style": "light-grey, centered",
+          "blocks": [],
+          "defaultContent": [
+            ".flex-hero.bg-neutral-gray .reading-panel .ultra-header",
+            ".flex-hero.bg-neutral-gray .reading-panel .hb1",
+            ".flex-hero.bg-neutral-gray .reading-panel .ultra-cta-panel"
+          ]
+        },
+        {
+          "id": "rc10",
+          "name": "Paths for partnership intro",
+          "selector": [
+            "#main-content > div.ultra:nth-of-type(6)"
+          ],
+          "style": "centered",
+          "blocks": [],
+          "defaultContent": [
+            ".reading-panel .ultra-header",
+            ".reading-panel .hb1"
+          ]
+        },
+        {
+          "id": "rc11",
+          "name": "Paths for partnership cards",
+          "selector": [
+            "#main-content > div.ultra:has(> .flex-card-container)",
+            "#main-content > div.ultra:nth-of-type(7)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-title-bar"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc12",
+          "name": "Get started intro",
+          "selector": [
+            "#main-content > div.ultra:nth-of-type(8)"
+          ],
+          "style": "centered",
+          "blocks": [],
+          "defaultContent": [
+            ".reading-panel .ultra-header",
+            ".reading-panel .hb1"
+          ]
+        },
+        {
+          "id": "rc13",
+          "name": "Enrollment steps",
+          "selector": [
+            "#main-content > div.flex-container.ultra-bg-trans-txt-black:has(.feed-unit-container)",
+            "#main-content > div.ultra.flex-container.ultra-bg-trans-txt-black.no-col.clearfix:nth-of-type(9)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-icon"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc15",
+          "name": "Program benefits heading",
+          "selector": [
+            "#main-content > div.ultra:nth-of-type(11)"
+          ],
+          "style": "centered",
+          "blocks": [],
+          "defaultContent": [
+            ".reading-panel .ultra-header"
+          ]
+        },
+        {
+          "id": "rc16",
+          "name": "Benefits content switcher",
+          "selector": [
+            "#main-content > div.flex-container.ultra-bg-trans-txt-black:has(.flex-content-switcher-container)",
+            "#main-content > div.ultra.flex-container.ultra-bg-trans-txt-black.no-col.clearfix:nth-of-type(12)"
+          ],
+          "style": "dark-blue, split",
+          "blocks": [
+            "tabs-vertical"
+          ],
+          "defaultContent": [
+            ".flex-content-switcher-nav:not(.tabs-section) .nav-header",
+            ".flex-content-switcher-nav:not(.tabs-section) .nav-content"
+          ]
+        },
+        {
+          "id": "rc18",
+          "name": "Become a partner CTA",
+          "selector": [
+            "#main-content > div.ultra:nth-of-type(14)"
+          ],
+          "style": "centered",
+          "blocks": [],
+          "defaultContent": [
+            ".reading-panel .ultra-header",
+            ".reading-panel .hb1",
+            ".reading-panel .ultra-cta-panel"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}

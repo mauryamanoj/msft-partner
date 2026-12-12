@@ -1,0 +1,142 @@
+/*
+ * cards-promo: source .flex-cards-tweak > .feed-unit-container.col-sm-6 > .feed-unit.image-top
+ * (partner.microsoft.com). Values from source computed styles at 375, 540, 768, 900 and 1280px.
+ * Source steps: <540 one column, 540 two columns (32px gutter), 768 (40px gutter, 28px title),
+ * 900 (48px gutter, 32px title, 64px image radius).
+ */
+.cards-promo ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+
+.cards-promo .cards-promo-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* source .image-panel: centered, image at natural size up to the card width */
+.cards-promo .cards-promo-card-image {
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.cards-promo .cards-promo-card-image picture {
+  display: block;
+}
+
+.cards-promo .cards-promo-card-image img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: clip;
+}
+
+.cards-promo .cards-promo-card-image .cards-promo-desktop {
+  display: none;
+}
+
+/* source h3.h3-tag */
+.cards-promo .cards-promo-card-body h3 {
+  margin: 0 0 8px;
+  color: var(--text-color);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.34;
+}
+
+/* source .bc1 */
+.cards-promo .cards-promo-card-body p {
+  margin: 0 0 8px;
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cards-promo .cards-promo-card-body p:last-child,
+.cards-promo .cards-promo-card-body .prosemirror-editor:last-child p {
+  margin-bottom: 0;
+}
+
+/* source .ultra-list a: plain blue text link, underline on hover, dotted outline on focus */
+.cards-promo .cards-promo-card-body a:any-link,
+main .cards-promo .cards-promo-card-body a.button:any-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link-color);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.cards-promo .cards-promo-card-body a:hover,
+main .cards-promo .cards-promo-card-body a.button:hover {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+.cards-promo .cards-promo-card-body a:focus-visible,
+main .cards-promo .cards-promo-card-body a.button:focus-visible {
+  outline: 3px dotted currentcolor;
+  outline-offset: 0;
+}
+
+@media (width >= 540px) {
+  .cards-promo ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+  }
+
+  .cards-promo .cards-promo-card-image .cards-promo-desktop {
+    display: block;
+  }
+
+  .cards-promo .cards-promo-card-image .cards-promo-mobile {
+    display: none;
+  }
+}
+
+@media (width >= 768px) {
+  .cards-promo ul {
+    column-gap: 40px;
+  }
+
+  .cards-promo .cards-promo-card-body h3 {
+    font-size: 28px;
+    line-height: 1.29;
+  }
+
+  .cards-promo .cards-promo-card-body p {
+    margin-bottom: 16px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-promo ul {
+    column-gap: 48px;
+  }
+
+  .cards-promo .cards-promo-card-image {
+    margin-bottom: 16px;
+  }
+
+  .cards-promo .cards-promo-card-image img {
+    border-radius: 64px;
+  }
+
+  .cards-promo .cards-promo-card-body h3 {
+    font-size: 32px;
+    line-height: 1.25;
+  }
+}

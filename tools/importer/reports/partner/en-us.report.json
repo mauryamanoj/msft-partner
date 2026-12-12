@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://partner.microsoft.com/en-us/",
+  "path": "partner/en-us",
+  "timestamp": "2026-12-12T09:00:19.949Z",
+  "title": "Build and sell your solutions— with the Microsoft AI Cloud Partner Program",
+  "template": "home",
+  "blocks": [
+    "columns-alert",
+    "columns-alert",
+    "columns-alert",
+    "hero-split",
+    "cards-promo",
+    "cards-title-bar",
+    "cards-icon",
+    "tabs-vertical"
+  ],
+  "importScript": "9593cd033ba9"
+}

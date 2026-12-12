@@ -1,0 +1,57 @@
+{
+  "variantName": "hero-split",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "variantDescription": "Page-top hero, text and CTAs left, large rounded photo right; separate mobile image",
+    "stylingNotes": [
+      "Split hero: left text (H1, intro, small sign-in note, primary 'Become a partner' button, secondary 'Sign in >' link); right large rounded photo. Mobile stacks with a different mobile crop."
+    ],
+    "backgrounds": [
+      "#ffffff"
+    ],
+    "purpose": "Page-top hero with headline, intro text and CTAs beside a large image; optional separate mobile image"
+  },
+  "contentPattern": "Page-top hero with image beside the headline and CTAs",
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Page-top hero with headline, intro text and CTAs beside a large image; optional separate mobile image.",
+  "reuseGuidance": "Row 1: image cell (desktop picture, optionally a second picture used below 900px). Row 2: H1, paragraphs, CTA links. Use the base hero for full-bleed background-image heroes.",
+  "sourceUrl": "https://partner.microsoft.com/en-us/",
+  "blockContent": {
+    "structure": {
+      "source": "get_all_blocks_catalog /block-collection/hero",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            "Image (desktop picture; mobile alternative per responsiveMedia)"
+          ]
+        },
+        {
+          "row": 2,
+          "cells": [
+            "H1, paragraph(s), CTA links"
+          ]
+        }
+      ],
+      "notes": "1 column; split variant lays image beside text."
+    },
+    "occurrences": [
+      {
+        "section": "rc7",
+        "selector": "#main-content > div.ultra:nth-of-type(3)",
+        "description": "H1 'Build and sell your solutions—at the scale of Microsoft', intro, note, two CTAs, image right",
+        "responsiveMedia": {
+          "breakpoint": "900px (desktop image at min-width 900px, mobile image below)",
+          "sequenceSelector": "#main-content > div.ultra:nth-of-type(3) > div.flex-hero-v2",
+          "desktopImage": "#main-content > div.ultra:nth-of-type(3) .image-panel img.desktop-image",
+          "mobileImage": "#main-content > div.ultra:nth-of-type(3) .image-panel img.mobile-image",
+          "desktopSrc": "desktop-image-homepage-f.png",
+          "mobileSrc": "mob-image-homepage.png",
+          "note": "Distinct images (different crops) - alternatives, keep both"
+        }
+      }
+    ]
+  }
+}

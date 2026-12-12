@@ -1,0 +1,162 @@
+/* Block: cards-title-bar -- values from source computed styles
+ * (.flex-card-container.flex-card-feature on partner.microsoft.com/en-us/).
+ * Source breakpoints: 540px, 576px, 680px (2 columns), 900px (4 columns).
+ */
+
+.cards-title-bar .cards-title-bar-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  row-gap: 32px;
+  margin: 0;
+  padding: 0 32px;
+  list-style: none;
+}
+
+.cards-title-bar .cards-title-bar-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: #111;
+  font-size: 16.0016px;
+  line-height: 28.0028px;
+}
+
+.cards-title-bar .cards-title-bar-clickable:hover {
+  cursor: pointer;
+  box-shadow: rgb(0 0 0 / 16%) 0 4px 16px 0;
+}
+
+.cards-title-bar .cards-title-bar-clickable:active {
+  background-color: rgb(219 219 219);
+}
+
+/* title bar */
+.cards-title-bar .cards-title-bar-card-title {
+  border: 1px solid rgb(219 219 219);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background-color: var(--brand-blue);
+  color: #fff;
+  font-size: 24px;
+  line-height: 42px;
+  text-align: center;
+}
+
+.cards-title-bar .cards-title-bar-card-title h1,
+.cards-title-bar .cards-title-bar-card-title h2,
+.cards-title-bar .cards-title-bar-card-title h3,
+.cards-title-bar .cards-title-bar-card-title h4,
+.cards-title-bar .cards-title-bar-card-title h5,
+.cards-title-bar .cards-title-bar-card-title h6 {
+  margin: 0;
+  padding: 16px 28px;
+  overflow: hidden;
+  color: #fff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18.76px;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+
+/* body */
+.cards-title-bar .cards-title-bar-card-body {
+  flex: 1 1 auto;
+  padding: 16px 13px 24px;
+  border: 1px solid rgb(219 219 219);
+  background-color: #fff;
+}
+
+.cards-title-bar .cards-title-bar-card-body p {
+  margin: 0;
+}
+
+/* link */
+.cards-title-bar .cards-title-bar-card-link {
+  padding: 16px 24px;
+  border: 1px solid rgb(219 219 219);
+  border-top: 0;
+}
+
+.cards-title-bar .cards-title-bar-card-link p {
+  margin: 0;
+}
+
+main .cards-title-bar .cards-title-bar-card-link a:any-link {
+  display: inline-block;
+  margin: 12px 24px 0 0;
+  padding: 8px 24px;
+  color: var(--brand-blue);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+main .cards-title-bar .cards-title-bar-card-link a:hover {
+  color: var(--brand-blue);
+  text-decoration: underline;
+}
+
+main .cards-title-bar .cards-title-bar-card-link a:focus-visible {
+  outline: 1px dashed var(--brand-blue);
+  outline-offset: -1px;
+  color: var(--brand-blue);
+  text-decoration: underline;
+}
+
+@media (width >= 540px) {
+  .cards-title-bar .cards-title-bar-list {
+    padding: 0 52px;
+  }
+}
+
+@media (width >= 576px) {
+  main .cards-title-bar .cards-title-bar-card-link a:any-link {
+    margin-top: 0;
+  }
+}
+
+@media (width >= 680px) {
+  .cards-title-bar .cards-title-bar-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    padding: 0 64px;
+  }
+
+  .cards-title-bar .cards-title-bar-card-title h1,
+  .cards-title-bar .cards-title-bar-card-title h2,
+  .cards-title-bar .cards-title-bar-card-title h3,
+  .cards-title-bar .cards-title-bar-card-title h4,
+  .cards-title-bar .cards-title-bar-card-title h5,
+  .cards-title-bar .cards-title-bar-card-title h6 {
+    line-height: 19.6px;
+  }
+
+  .cards-title-bar .cards-title-bar-card-body {
+    padding: 24px;
+  }
+
+  .cards-title-bar .cards-title-bar-card-body p {
+    line-height: 28.5789px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-title-bar .cards-title-bar-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 32px;
+    padding: 0 16px;
+  }
+
+  .cards-title-bar .cards-title-bar-card-body {
+    padding: 24px 24px 32px;
+  }
+
+  .cards-title-bar .cards-title-bar-card-body p {
+    line-height: 28.0028px;
+  }
+}
