@@ -502,7 +502,7 @@ main .section.breadcrumb a:any-link {
 main > .section.article {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: 48px;
+  row-gap: 0;
   box-sizing: content-box;
   max-width: var(--content-max-width);
   margin-inline: auto;
@@ -511,7 +511,18 @@ main > .section.article {
 
 main > .section.article::before {
   content: '';
+  margin-bottom: 48px;
   border-top: 1px solid #d5e3ef;
+}
+
+/* blocks inside the article body (e.g. a video embed) split it into several wrappers */
+main > .section.article > .embed-wrapper {
+  max-width: 620px;
+}
+
+main .section.article .embed {
+  max-width: 620px;
+  margin: 8px 0 24px;
 }
 
 main > .section.article > div {
@@ -522,6 +533,7 @@ main > .section.article > div {
 
 main > .section.article > .article-sidebar-wrapper {
   order: 1;
+  margin-top: 32px;
   padding-top: 32px;
   border-top: 1px solid #d5e3ef;
 }
@@ -645,15 +657,25 @@ main .section.social .icon {
 @media (width >= 900px) {
   main > .section.article {
     grid-template-columns: 190px minmax(0, 1fr);
-    gap: 56px 110px;
+    gap: 0 110px;
   }
 
   main > .section.article::before {
     grid-column: 1 / -1;
+    margin-bottom: 56px;
+  }
+
+  /* body pieces stay in column 2; the sidebar spans the rows they create
+     (row-gap is 0, so unused spanned rows take no space) */
+  main > .section.article > div {
+    grid-column: 2;
   }
 
   main > .section.article > .article-sidebar-wrapper {
     order: 0;
+    grid-column: 1;
+    grid-row: 2 / span 12;
+    margin-top: 0;
     padding-top: 0;
     border-top: 0;
   }
