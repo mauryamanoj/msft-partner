@@ -220,6 +220,123 @@
           ]
         }
       ]
+    },
+    {
+      "name": "blog-article",
+      "urls": [
+        "https://partner.microsoft.com/en-us/blog/article/copilot-blog-dec-2026"
+      ],
+      "representativeUrl": "https://partner.microsoft.com/en-us/blog/article/copilot-blog-dec-2026",
+      "description": "Partner blog article: breadcrumb, split article hero (featured image, category/date/read time, title, byline), article sidebar (share, topic, related blogs) with article body, about-the-author columns, more-from-category cards carousel, follow-us social links",
+      "blocks": [
+        {
+          "name": "hero-split-article",
+          "instances": [
+            ".container-article > .article-container",
+            ".blog-article-section.hero > .article-container"
+          ]
+        },
+        {
+          "name": "article-sidebar",
+          "instances": [
+            ".article-main-content > .article-content-right",
+            ".blog-article-section.article > .article-content-right"
+          ]
+        },
+        {
+          "name": "columns-author",
+          "instances": [
+            ".blog-article-section.author > .blog-article-author"
+          ]
+        },
+        {
+          "name": "cards-carousel",
+          "instances": [
+            ".series-list-container > .series-list-items",
+            ".blog-article-section.related > .series-list-items"
+          ]
+        }
+      ],
+      "urlPattern": "/*/blog/article/*",
+      "sections": [
+        {
+          "id": "ba1",
+          "name": "Breadcrumb",
+          "selector": [
+            "#main-content > .blog-article-section.breadcrumb"
+          ],
+          "style": "breadcrumb",
+          "blocks": [],
+          "defaultContent": [
+            "nav.breadcrumb-wrapper ol.breadcrumb"
+          ]
+        },
+        {
+          "id": "ba2",
+          "name": "Article hero",
+          "selector": [
+            "#main-content > .blog-article-section.hero"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-split-article"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "ba3",
+          "name": "Article body",
+          "selector": [
+            "#main-content > .blog-article-section.article"
+          ],
+          "style": "article",
+          "blocks": [
+            "article-sidebar"
+          ],
+          "defaultContent": [
+            "p.blog-desc",
+            ".article-content-container"
+          ]
+        },
+        {
+          "id": "ba4",
+          "name": "About the author",
+          "selector": [
+            "#main-content > .blog-article-section.author"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-author"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "ba5",
+          "name": "More from category",
+          "selector": [
+            "#main-content > .blog-article-section.related"
+          ],
+          "style": "related",
+          "blocks": [
+            "cards-carousel"
+          ],
+          "defaultContent": [
+            ".series-list-items h4.list-title"
+          ]
+        },
+        {
+          "id": "ba6",
+          "name": "Social follow",
+          "selector": [
+            "#main-content > .blog-article-section.social"
+          ],
+          "style": "social",
+          "blocks": [],
+          "defaultContent": [
+            ".social-blade #social-follow"
+          ]
+        }
+      ]
     }
   ],
   "metadata": {

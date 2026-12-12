@@ -1,0 +1,93 @@
+/* article-sidebar: share links, tag groups and a compact related list beside an article */
+.article-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.article-sidebar .article-sidebar-label {
+  margin-bottom: 10px;
+  color: #0f4c81;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* share group: plain bold label above the icon row */
+.article-sidebar .article-sidebar-group:has(.article-sidebar-share) .article-sidebar-label {
+  margin-bottom: 12px;
+  color: var(--heading-color);
+  font-size: 14px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.article-sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-sidebar .article-sidebar-list li {
+  margin-bottom: 14px;
+}
+
+.article-sidebar .article-sidebar-list a {
+  display: block;
+  color: var(--heading-color);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.article-sidebar .article-sidebar-meta {
+  display: block;
+  margin-top: 2px;
+  color: #5c6670;
+  font-size: 12px;
+}
+
+.article-sidebar .article-sidebar-share {
+  display: flex;
+  gap: 8px;
+  margin-inline: -6px;
+}
+
+.article-sidebar .article-sidebar-share a {
+  display: flex;
+  padding: 6px;
+  border-radius: 2px;
+}
+
+.article-sidebar .article-sidebar-share a:hover {
+  background-color: #e5f2fb;
+}
+
+.article-sidebar .article-sidebar-share img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.article-sidebar p {
+  margin: 0;
+}
+
+.article-sidebar a.article-sidebar-tag:any-link {
+  display: block;
+  width: fit-content;
+  margin-bottom: 8px;
+  padding: 3px 14px;
+  border-radius: 2px;
+  background-color: #e5f2fb;
+  color: var(--brand-dark-blue);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.article-sidebar a.article-sidebar-tag:hover {
+  background-color: #d2e7f7;
+  text-decoration: none;
+}

@@ -455,3 +455,220 @@ main > .section.dark-blue:not(.split) a:any-link:not(.button) {
     padding: 8px 40px;
   }
 }
+
+/*
+ * blog-article template: light blue-grey page, 1200px content measure.
+ * Sections: breadcrumb, article (sidebar + body), related, social.
+ * Section-scoped rules target unrelated elements, so specificity order does not apply.
+ */
+/* stylelint-disable no-descending-specificity */
+body.blog-article main {
+  --content-max-width: 1200px;
+  --article-accent-color: #0f4c81;
+
+  padding-bottom: 48px;
+  background-color: #f5fafe;
+}
+
+/* breadcrumb: inline trail with chevron separators */
+main .section.breadcrumb {
+  padding-top: 24px;
+}
+
+main .section.breadcrumb ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--secondary-text-color);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+main .section.breadcrumb li:not(:last-child)::after {
+  content: '›';
+  margin: 0 10px;
+  color: #5c6670;
+  font-size: 14px;
+}
+
+main .section.breadcrumb a:any-link {
+  color: var(--brand-dark-blue);
+  text-decoration: underline;
+}
+
+/* article: sidebar column and body column, divider line above */
+main > .section.article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 48px;
+  box-sizing: content-box;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding: 0 var(--section-gutter);
+}
+
+main > .section.article::before {
+  content: '';
+  border-top: 1px solid #d5e3ef;
+}
+
+main > .section.article > div {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+main > .section.article > .article-sidebar-wrapper {
+  order: 1;
+  padding-top: 32px;
+  border-top: 1px solid #d5e3ef;
+}
+
+main .section.article .default-content-wrapper {
+  max-width: 620px;
+  color: #3b4550;
+}
+
+main .section.article .default-content-wrapper p,
+main .section.article .default-content-wrapper li {
+  margin-bottom: 16px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+main .section.article .default-content-wrapper h2 {
+  margin-bottom: 32px;
+  color: var(--heading-color);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* lead: the paragraph opening the body */
+main .section.article .default-content-wrapper > p:first-of-type,
+main .section.article .default-content-wrapper > .prosemirror-editor:first-of-type p {
+  margin-bottom: 24px;
+  font-size: 17px;
+}
+
+main .section.article .default-content-wrapper h3 {
+  margin: 48px 0 16px;
+  color: var(--heading-color);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+main .section.article .default-content-wrapper ol,
+main .section.article .default-content-wrapper ul {
+  padding-left: 24px;
+}
+
+main .section.article .default-content-wrapper li {
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+
+main .section.article .default-content-wrapper sup {
+  color: #5c6670;
+  font-size: 12px;
+  vertical-align: baseline;
+}
+
+/* related: eyebrow and heading above the cards carousel */
+main .section.related {
+  margin-top: 80px;
+}
+
+main .section.related .default-content-wrapper p {
+  margin-bottom: 8px;
+  color: var(--article-accent-color, #0f4c81);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+main .section.related .default-content-wrapper h2 {
+  margin-bottom: 32px;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+/* social: "Connect with us on social" card with an icon row */
+main > .section.social > .default-content-wrapper {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--section-gutter));
+  margin-inline: auto;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: #fff;
+  text-align: center;
+}
+
+main .section.social .default-content-wrapper p {
+  margin-bottom: 8px;
+  color: var(--heading-color);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+main .section.social ul {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .section.social a:any-link {
+  display: flex;
+  padding: 4px;
+  border-radius: 2px;
+}
+
+main .section.social a:hover {
+  background-color: #e5f2fb;
+}
+
+main .section.social .icon {
+  width: 20px;
+  height: 20px;
+}
+
+@media (width >= 900px) {
+  main > .section.article {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 56px 110px;
+  }
+
+  main > .section.article::before {
+    grid-column: 1 / -1;
+  }
+
+  main > .section.article > .article-sidebar-wrapper {
+    order: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  main .section.article .default-content-wrapper h2 {
+    font-size: 32px;
+  }
+
+  main .section.related .default-content-wrapper h2 {
+    font-size: 32px;
+  }
+
+  main > .section.social > .default-content-wrapper {
+    margin-right: max(var(--section-gutter), calc((100% - var(--content-max-width)) / 2));
+  }
+}
+
+/* stylelint-enable no-descending-specificity */

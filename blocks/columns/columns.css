@@ -31,3 +31,67 @@
     order: unset;
   }
 }
+
+/* author: author card, rounded photo beside an eyebrow, name, role and CTA */
+.columns.author {
+  margin-block: 40px;
+}
+
+.columns.author > div {
+  gap: 24px;
+}
+
+.columns.author .columns-img-col img {
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.columns.author h2 {
+  margin-bottom: 12px;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.columns.author p {
+  margin-bottom: 16px;
+  color: var(--secondary-text-color);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* eyebrow: the first paragraph of the text column */
+.columns.author > div > div > p:first-child,
+.columns.author > div > div > .prosemirror-editor:first-child p {
+  margin-bottom: 8px;
+  color: #0f4c81;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.columns.author p.button-wrapper {
+  margin: 8px 0 0;
+}
+
+.columns.author a.button.primary:any-link {
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+@media (width >= 900px) {
+  .columns.author > div {
+    gap: 96px;
+  }
+
+  .columns.author > div > .columns-img-col {
+    flex: 0 1 46%;
+  }
+
+  .columns.author h2 {
+    font-size: 36px;
+  }
+}

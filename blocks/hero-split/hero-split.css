@@ -139,3 +139,85 @@
     display: none;
   }
 }
+
+/*
+ * article: blog article header. Text left, flat image right, small eyebrow and by-line.
+ * Sits inside the section gutter (no edge offsets) and has no radius on the image.
+ */
+.hero-split.article {
+  margin-inline: 0;
+  padding-bottom: 32px;
+}
+
+.hero-split.article .hero-split-content {
+  padding: 0 0 24px;
+}
+
+.hero-split.article .hero-split-content h1 {
+  margin: 0 0 16px;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* by-line and any other paragraph; the lead class does not apply to this variant */
+.hero-split.article .hero-split-content p,
+.hero-split.article .hero-split-content p.hero-split-lead {
+  margin-bottom: 8px;
+  color: var(--secondary-text-color);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* eyebrow: category link, date and read time above the title */
+.hero-split.article .hero-split-content > p:first-child,
+.hero-split.article .hero-split-content > .prosemirror-editor:first-child p {
+  margin-bottom: 12px;
+  color: #0f4c81;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-split.article .hero-split-content a:any-link {
+  color: inherit;
+}
+
+.hero-split.article .hero-split-media {
+  order: 0;
+}
+
+.hero-split.article .hero-split-media img,
+.hero-split.article .hero-split-mobile img {
+  max-width: 100%;
+  padding: 0;
+  border-radius: 2px;
+}
+
+@media (width >= 900px) {
+  .hero-split.article {
+    gap: 80px;
+    margin-inline: 0;
+    padding-bottom: 96px;
+  }
+
+  .hero-split.article .hero-split-content {
+    flex: 1 1 55%;
+    padding: 0;
+  }
+
+  .hero-split.article .hero-split-content h1 {
+    margin-top: 0;
+    font-size: 40px;
+  }
+
+  .hero-split.article .hero-split-media {
+    flex: 1 1 45%;
+  }
+
+  .hero-split.article .hero-split-media img {
+    max-width: 100%;
+    border-radius: 2px;
+  }
+}

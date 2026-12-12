@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://partner.microsoft.com/en-us/blog/article/copilot-blog-dec-2026",
+  "path": "partner/en-us/blog/article/copilot-blog-dec-2026",
+  "timestamp": "2026-12-12T10:59:06.243Z",
+  "title": "What’s next in Frontier Transformation: Turn Microsoft Ignite innovation into customer opportunity",
+  "template": "blog-article",
+  "blocks": [
+    "hero-split-article",
+    "article-sidebar",
+    "columns-author",
+    "cards-carousel"
+  ],
+  "importScript": "a5a1782bd08c"
+}
