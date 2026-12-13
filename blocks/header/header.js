@@ -448,6 +448,8 @@ function buildSearch(nav, trigger, section, resultsUrl) {
   suggestedHead.textContent = suggestedLabel;
   suggested.append(suggestedHead);
   if (suggestedList) suggested.append(suggestedList);
+  // fragments without suggested links (label or list) get no suggested group
+  suggested.hidden = !suggestedList && !suggestedLabel;
 
   const renderRecent = () => {
     const terms = getRecentSearches();
@@ -486,13 +488,15 @@ function buildSearch(nav, trigger, section, resultsUrl) {
     if (bar.hidden) open(); else close();
   });
   cancel.addEventListener('click', close);
-  input.addEventListener('focus', () => {
+  // the panel only opens when it has recent terms or suggested links to show
+  const showSuggestions = () => {
     renderRecent();
-    suggestions.hidden = false;
-  });
+    suggestions.hidden = recent.hidden && suggested.hidden;
+  };
+  input.addEventListener('focus', showSuggestions);
   clear.addEventListener('click', () => {
     try { localStorage.removeItem(RECENT_KEY); } catch (e) { /* ignore */ }
-    renderRecent();
+    showSuggestions();
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();

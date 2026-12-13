@@ -95,3 +95,70 @@
     font-size: 36px;
   }
 }
+
+/* stylelint-disable no-descending-specificity -- Variant rules target elements disjoint from the base rules above. */
+
+/*
+ * columns in a divider-top section: source devicepartner .flex-article-twocol.
+ * Left: big heading, bold intro, primary CTA. Right: lead paragraph and a bullet list.
+ */
+main .section.divider-top .columns {
+  color: #000;
+}
+
+main .section.divider-top .columns > div {
+  gap: 0;
+  align-items: flex-start;
+}
+
+main .section.divider-top .columns h2 {
+  margin-bottom: 29px;
+}
+
+main .section.divider-top .columns p {
+  margin-bottom: 15px;
+  font-size: 20px;
+  line-height: 35px;
+}
+
+/* bold intro: source h5.flex-article-subheader */
+main .section.divider-top .columns p:has(> strong:only-child):not(.button-wrapper) {
+  margin-bottom: 26px;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+main .section.divider-top .columns p:has(> strong:only-child) strong {
+  font-weight: 600;
+}
+
+main .section.divider-top .columns p.button-wrapper {
+  display: block;
+  margin: 0 0 32px;
+  line-height: 0;
+}
+
+main .section.divider-top .columns ul {
+  margin: 31px 0 0 24px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+@media (width >= 900px) {
+  main .section.divider-top .columns > div {
+    gap: 80px;
+  }
+
+  main .section.divider-top .columns h2 {
+    margin-bottom: 33px;
+  }
+
+  main .section.divider-top .columns p:has(> strong:only-child):not(.button-wrapper) {
+    margin-bottom: 27px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+/* stylelint-enable no-descending-specificity */

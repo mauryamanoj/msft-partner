@@ -183,3 +183,105 @@
     --cards-visible: 4.3;
   }
 }
+
+/*
+ * carousel resources: source devicepartner .cqc-carousel-gallery-x asset cards.
+ * Flat #eee cards, full-bleed 16:9 thumbnail, the leading meta paragraph (file size or
+ * duration) as a dark badge on the image's bottom-left, underlined title, small
+ * description and a bold date pinned to the bottom. 1 / 2 / 3 / 4 cards, no peek.
+ */
+.cards.carousel.resources {
+  --cards-visible: 1;
+  --cards-gap: 20px;
+}
+
+.cards.carousel.resources .cards-carousel-track li {
+  position: relative;
+  flex-basis: calc((100% - (var(--cards-gap) * (var(--cards-visible) - 1))) / var(--cards-visible));
+  container-type: inline-size;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #eee;
+  box-shadow: none;
+}
+
+.cards.carousel.resources .cards-carousel-track li img {
+  display: block;
+  border-radius: 0;
+}
+
+.cards.carousel.resources .cards-card-body {
+  margin: 0;
+  padding: 20px;
+  color: #111;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.cards.carousel.resources .cards-card-body p {
+  margin: 10px 0 9px;
+}
+
+/* badge: source .content-indicator-x (black 90%, 30px tall, white rule) */
+.cards.carousel.resources .cards-card-body p.cards-card-meta {
+  position: absolute;
+  top: calc(56.25cqi - 30px);
+  left: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid #fff;
+  background-color: rgb(0 0 0 / 90%);
+  color: #fff;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+.cards.carousel.resources .cards-card-body :is(h2, h3, h4, h5, h6) {
+  margin: 0 0 3px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 27px;
+}
+
+.cards.carousel.resources .cards-card-body :is(h2, h3, h4, h5, h6) a:any-link {
+  color: #000;
+  text-decoration: underline;
+}
+
+.cards.carousel.resources .cards-card-body :is(h2, h3, h4, h5, h6) a:focus-visible {
+  outline: 1px dashed currentcolor;
+}
+
+/* date: the last paragraph, pinned to the card bottom */
+.cards.carousel.resources .cards-card-body p:last-child,
+.cards.carousel.resources .cards-card-body .prosemirror-editor:last-child p {
+  margin: auto 0 0;
+  padding-top: 15px;
+  font-weight: 700;
+}
+
+.cards.carousel.resources .cards-carousel-nav {
+  justify-content: center;
+  margin-top: 20px;
+}
+
+@media (width >= 600px) {
+  .cards.carousel.resources {
+    --cards-visible: 2;
+  }
+}
+
+@media (width >= 900px) {
+  .cards.carousel.resources {
+    --cards-visible: 3;
+    --cards-gap: 20px;
+  }
+}
+
+@media (width >= 1200px) {
+  .cards.carousel.resources {
+    --cards-visible: 4;
+  }
+}

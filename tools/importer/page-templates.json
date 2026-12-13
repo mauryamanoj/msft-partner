@@ -337,6 +337,154 @@
           ]
         }
       ]
+    },
+    {
+      "name": "devicepartner-home",
+      "urls": [
+        "https://devicepartner.microsoft.com/en-US/"
+      ],
+      "representativeUrl": "https://devicepartner.microsoft.com/en-US/",
+      "description": "Device Partner Center homepage: three notice alerts (default, error, warning), split hero, two-column registration article, large illustrated cards, bordered get-started banner, resource carousel",
+      "blocks": [
+        {
+          "name": "columns-alert-notice",
+          "instances": [
+            ".flex-notification-body .flex-alert"
+          ]
+        },
+        {
+          "name": "hero-split",
+          "instances": [
+            ".flex-hero-v2.has-image"
+          ]
+        },
+        {
+          "name": "columns-twocol",
+          "instances": [
+            "#main-content > .flex-article.flex-article-twocol"
+          ]
+        },
+        {
+          "name": "cards-icon-large",
+          "instances": [
+            "div.flex-container.no-theme > .flex-cards-tweak:has(> .feed-unit-container)"
+          ]
+        },
+        {
+          "name": "cards-resources",
+          "instances": [
+            ".onecard-gallery-x"
+          ]
+        }
+      ],
+      "urlPattern": "/*",
+      "sections": [
+        {
+          "id": "dp1",
+          "name": "Scheduled maintenance notice",
+          "selector": [
+            ".flex-notification-body.dp-alert-default",
+            ".flex-notification-body:has(> .flex-notification-container > .flex-alert.alert-info)"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "columns-alert-notice"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "dp2",
+          "name": "MSA logins retired notice",
+          "selector": [
+            ".flex-notification-body.dp-alert-error"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-alert-notice"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "dp3",
+          "name": "Registration required notice",
+          "selector": [
+            ".flex-notification-body.dp-alert-warning",
+            ".flex-notification-body:has(> .flex-notification-container > .flex-alert.alert-warning)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-alert-notice"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "dp4",
+          "name": "Hero",
+          "selector": [
+            "#main-content > div.ultra:has(> .flex-hero-v2.has-image)",
+            "#main-content > div.ultra:nth-of-type(1)"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-split"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "dp5",
+          "name": "Register for full access",
+          "selector": [
+            "#main-content > div.flex-article.flex-article-twocol"
+          ],
+          "style": "divider-top",
+          "blocks": [
+            "columns-twocol"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "dp6",
+          "name": "Resource area cards",
+          "selector": [
+            "#main-content > div.flex-container.no-theme:has(.feed-unit-container)",
+            "#main-content > div.ultra.flex-container.no-theme.no-col"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-icon-large"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "dp7",
+          "name": "Get started banner",
+          "selector": [
+            "#main-content > div.ultra:has(> .flex-banner-container)"
+          ],
+          "style": "bordered, centered",
+          "blocks": [],
+          "defaultContent": [
+            ".flex-banner-content h2",
+            ".flex-banner-content .hb1",
+            ".flex-banner-content .flex-banner-cta-container"
+          ]
+        },
+        {
+          "id": "dp8",
+          "name": "Preview resources",
+          "selector": [
+            "#main-content > div.ultra:has(> .section-header h2)",
+            "#main-content > div.ultra:has(> .section-header)"
+          ],
+          "style": "heading-rule",
+          "blocks": [
+            "cards-resources"
+          ],
+          "defaultContent": [
+            ".section-header .ultra-header h2"
+          ]
+        }
+      ]
     }
   ],
   "metadata": {

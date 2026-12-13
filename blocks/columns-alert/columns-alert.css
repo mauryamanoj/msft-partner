@@ -304,3 +304,118 @@ main .columns-alert .columns-alert-cta a.button:any-link {
     right: 64px;
   }
 }
+
+/* stylelint-disable no-descending-specificity -- Variant rules target elements disjoint from the base rules above. */
+
+/*
+ * message-only alert (no CTA cell): source devicepartner .flex-alert.alert-dismissible.
+ * Compact: 24px icon beside the text, no left rule, 16px 64px padding on desktop.
+ * Partner alerts always have a CTA, so they keep the layout above.
+ */
+.columns-alert:not(:has(.columns-alert-cta)) {
+  --columns-alert-icon-size: 24px;
+
+  padding: 24px 32px;
+  border-left: 0;
+}
+
+.columns-alert:not(:has(.columns-alert-cta)) .columns-alert-content {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.columns-alert:not(:has(.columns-alert-cta)) .columns-alert-icon {
+  top: 0;
+  grid-row: auto;
+  width: 24px;
+  margin: 0 8px 5px 0;
+}
+
+.columns-alert:not(:has(.columns-alert-cta)) .columns-alert-message {
+  margin: 0 8px 16px 0;
+}
+
+.columns-alert:not(:has(.columns-alert-cta)) .columns-alert-close {
+  top: 24px;
+  right: 32px;
+}
+
+/*
+ * error / warning: source .alert-danger (pink) and .alert-warning (yellow).
+ * Their sections carry no style, so the block paints itself and reaches to
+ * 20px (40px from 900px) from the viewport like the grey alert band.
+ * The -16px top margin collapses with the section margins into the source's 24px gap.
+ */
+.columns-alert.error,
+.columns-alert.warning {
+  margin: -16px calc(20px - var(--section-gutter)) 0;
+  background-color: var(--columns-alert-background-color);
+}
+
+.columns-alert.error {
+  --columns-alert-text-color: #a80000;
+  --columns-alert-background-color: #fde7e9;
+}
+
+.columns-alert.warning {
+  --columns-alert-text-color: #6a4b16;
+  --columns-alert-background-color: #fff4ce;
+}
+
+/* source error text is a bare span: no paragraph gap below it */
+.columns-alert.error .columns-alert-message p:last-child,
+.columns-alert.error .columns-alert-message .prosemirror-editor:last-child p {
+  margin-bottom: 0;
+}
+
+main .columns-alert.warning .columns-alert-message a:any-link {
+  color: #1570a6;
+}
+
+/* error: source icon-info rotated, i.e. "!" in a circle */
+.columns-alert.error .columns-alert-icon:empty::before {
+  content: '!';
+}
+
+/* warning: source icon-alert-outline, an outlined triangle with "!" */
+.columns-alert.warning .columns-alert-icon:empty::before {
+  content: '';
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M12 3 22 20.5H2Z'/%3E%3Cpath d='M12 9.5v6' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='18' r='.4' fill='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (width >= 900px) {
+  .columns-alert:not(:has(.columns-alert-cta)) {
+    padding: 16px 64px;
+  }
+
+  .columns-alert:not(:has(.columns-alert-cta)) .columns-alert-content {
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .columns-alert:not(:has(.columns-alert-cta)) .columns-alert-icon {
+    grid-row: auto;
+    width: 24px;
+    margin: 0;
+  }
+
+  .columns-alert:not(:has(.columns-alert-cta)) .columns-alert-message {
+    margin: 0 8px 0 0;
+  }
+
+  .columns-alert:not(:has(.columns-alert-cta)) .columns-alert-close {
+    top: 16px;
+    right: 64px;
+  }
+
+  .columns-alert.error,
+  .columns-alert.warning {
+    margin-inline: calc(40px - var(--section-gutter));
+  }
+}
+
+/* stylelint-enable no-descending-specificity */
