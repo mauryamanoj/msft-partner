@@ -35,6 +35,12 @@ function buildShareLinks() {
 export default function decorate(block) {
   [...block.children].forEach((row) => {
     const [labelCell, contentCell] = row.children;
+    // A row left completely empty by an author (no label, no content) is dropped,
+    // so it isn't mistaken for the share row.
+    if (!row.textContent.trim() && !row.querySelector('img')) {
+      row.remove();
+      return;
+    }
     row.className = 'article-sidebar-group';
     if (labelCell) labelCell.className = 'article-sidebar-label';
     if (!contentCell) return;
